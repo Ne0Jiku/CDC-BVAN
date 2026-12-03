@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CDC BVAN simplifié</title>
+<title>Cahier des charges BVAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -731,7 +731,7 @@ textarea.num{min-height:84px;resize:vertical}
 
 <section class="view" id="v-ecrans">
   <h2>Galerie des écrans</h2>
-  <p class="sub">Les écrans à produire, déduits des fonctionnalités. Cliquez une image pour l'ouvrir en grand. Le lien Figma est sous chaque écran.</p>
+  <p class="sub">Les écrans à produire, déduits des fonctionnalités. Cliquez une image pour l'ouvrir en grand.</p>
   <div class="filters"><div><div class="sub" style="margin:0 0 4px">Profil</div><div class="seg" id="scW"></div></div></div>
   <p class="sub" id="scN"></p>
   <div class="sc" id="sc"></div>
@@ -805,8 +805,8 @@ const $=s=>document.querySelector(s);
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function seg(host,items,isOn,onClick){host.innerHTML='';items.forEach(([k,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',isOn(k));b.onclick=()=>onClick(k);host.appendChild(b)})}
 
-const GROUPS=[['Pilotage',[['accueil','Accueil'],['avance','Avancement'],['calendrier','Calendrier'],['equipe','Équipe'],['reunions','Réunions']]],['CDC',[['carte','Carte'],['parcours','Parcours'],['cycle','Cycles'],['fiche','Fiche'],['ouvert','Ce qui bloque'],['plan','Planning']]],['Conception',[['archi','Architecture'],['data','Données'],['regles','Règles'],['stack','Stack'],['greenit','Green IT'],['datav2','Données v2']]],['Ressources',[['glossaire','Glossaire'],['ecrans','Écrans'],['reprise','Reprise']]]];
-let cur='accueil';
+const GROUPS=[['Cahier des charges',[['carte','Carte'],['parcours','Parcours'],['cycle','Cycles'],['fiche','Fiche'],['ouvert','Questions pour la Ligue'],['regles','Règles']]],['Ressources',[['glossaire','Glossaire'],['ecrans','Écrans']]]];
+let cur='carte';
 let hl=new Set(),fp=new Set([1,2,3,0]),fw='*',sel=null;
 function show(id){
   cur=id;
@@ -1025,8 +1025,10 @@ const STL={backlog:'Backlog',unstarted:'À faire',started:'En cours',completed:'
 const UL={1:'Urgent',2:'Haute',3:'Moyenne',4:'Basse',0:''};
 let tsel=null,aw='*',stamp=SNAP;
 const isDone=t=>t[4]==='completed';
-function tkBadge(fid){const t=tkOf(fid);return t.length?'<span class="tb">'+t.filter(isDone).length+'/'+t.length+'</span>':''}
-function tkBlock(fid){const t=tkOf(fid);return '<div class="blk"><h4>Tickets Linear</h4>'+(t.length?t.map(x=>'<button class="fc" type="button" data-tk="'+x[0]+'">'+x[0]+' · '+(STL[x[4]]||x[4])+'</button>').join(''):'Aucun ticket pour l\'instant.')+'</div>'}
+function tkBadge(fid){return ''}
+function tkBadgeX(fid){const t=tkOf(fid);return t.length?'<span class="tb">'+t.filter(isDone).length+'/'+t.length+'</span>':''}
+function tkBlock(fid){return ''}
+function tkBlockX(fid){const t=tkOf(fid);return '<div class="blk"><h4>Tickets Linear</h4>'+(t.length?t.map(x=>'<button class="fc" type="button" data-tk="'+x[0]+'">'+x[0]+' · '+(STL[x[4]]||x[4])+'</button>').join(''):'Aucun ticket pour l\'instant.')+'</div>'}
 function renderAvance(){
   const done=TK.filter(isDone).length,doing=TK.filter(t=>t[4]==='started').length,todo=TK.length-done-doing;
   $('#kDone').textContent=done+' / '+TK.length;$('#kDoing').textContent=doing;$('#kTodo').textContent=todo;
@@ -1075,7 +1077,7 @@ async function refreshLinear(){
   }
   btn.disabled=false;
 }
-try{if(window.claude&&claude.use){claude.use('mcp').then(m=>{if(m){$('#lkRefresh').hidden=false}}).catch(()=>{})}}catch(e){}
+try{if(false&&window.claude&&claude.use){claude.use('mcp').then(m=>{if(m){$('#lkRefresh').hidden=false}}).catch(()=>{})}}catch(e){}
 $('#lkRefresh').onclick=refreshLinear;
 
 const FM={conn:['accounts',['UTILISATEUR']],roles:['accounts',['UTILISATEUR']],struct:['structures',['STRUCTURE']],sess:['seances',['SESSION','TESTPREVU']],grp:['seances',['GROUPE']],mode:['seances',['SESSION','GROUPE','TESTPREVU']],imp:['participants',['IMPORT','PERSONNE','PARTICIPATION']],auto:['participants',['PARTICIPATION']],sais:['seances',['RESULTAT']],bar:['scoring',['TEST','BAREME','TRANCHE']],admt:['scoring',['TEST','BAREME','RECO']],vid:['scoring',['TEST']],fiche:['results',['FICHE','SYNTHESE']],mail:['results',['ENVOI']],qr:['results',['FICHE']],lect:['accounts',['UTILISATEUR','PERSONNE']],reco:['scoring',['RECO']],pers:['results',['FICHE']],club:['results',[]],cons:['participants',['CONSENTEMENT']],xls:['stats',[]],dash:['stats',[]],expa:['stats',[]],long:['participants',['PERSONNE','PARTICIPATION']],comp:['stats',[]],cpt:['billing',['FORFAIT','FACTURATION']],acpt:['billing',['FACTURATION']],auf:['billing',['FACTURATION']],trac:['audit',['JOURNAL']],rgpd:['participants',['PERSONNE']],resp:['*',[]]};
@@ -1161,13 +1163,12 @@ function renderRegles(){
 
 
 /* ===== Pilotage : stockage partagé (db) avec repli local ===== */
-const store={db:null,user:null,canWrite:true,mode:'local',data:{events:{},meetings:{},points:{},skills:{},members:{},screens:{},links:{},notes:{}},names:{}};
+const store={db:null,user:null,canWrite:false,mode:'local',data:{events:{},meetings:{},points:{},skills:{},members:{},screens:{},links:{},notes:{}},names:{}};
 function loadLocal(){try{const r=JSON.parse(localStorage.getItem('bvan-pilot')||'{}');['events','meetings','points','skills','members','screens','links','notes'].forEach(c=>{if(r[c])store.data[c]=r[c]})}catch(e){}}
 function saveLocal(){try{localStorage.setItem('bvan-pilot',JSON.stringify(store.data))}catch(e){}}
 async function initStore(){
   try{
-    store.user=await claude.use('user');
-    const db=await claude.use('db');
+    const db=null;
     if(db){
       store.db=db;store.mode='shared';
       try{const w=store.user?await store.user.can('data.write'):null;store.canWrite=w!==false}catch(e){}
@@ -1176,7 +1177,6 @@ async function initStore(){
       });
     }
   }catch(e){}
-  if(!store.db){loadLocal();}
   refreshPilot();
 }
 async function me(){try{return store.user?(await store.user.id()):null}catch(e){return null}}
@@ -1414,10 +1414,10 @@ const GLO=[
 ];
 let gcat='*';
 function renderGlo(){
-  const cats=['*','Métier','Données','Projet'];
+  const cats=['*','Métier','Données'];
   seg($('#gc'),cats.map(c=>[c,c==='*'?'Toutes':c]),k=>gcat===k,k=>{gcat=k;renderGlo()});
   const q=($('#gq').value||'').trim().toLowerCase();
-  const l=GLO.filter(g=>(gcat==='*'||g[1]===gcat)&&(!q||(g[0]+' '+g[2]).toLowerCase().includes(q))).sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+  const l=GLO.filter(g=>g[1]!=='Projet'&&(gcat==='*'||g[1]===gcat)&&(!q||(g[0]+' '+g[2]).toLowerCase().includes(q))).sort((a,b)=>a[0].localeCompare(b[0],'fr'));
   $('#gn').textContent=l.length+' terme'+(l.length>1?'s':'');
   const h=$('#gl');h.innerHTML='';
   l.forEach(g=>{
@@ -1490,7 +1490,7 @@ function renderEcrans(){
     const st=el('div','sst');
     SSTAT.forEach(([k,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',stt===k);b.disabled=!store.canWrite;b.onclick=()=>put('screens',s[0],{status:k,url:d.url||''});st.appendChild(b)});
     c.appendChild(st);
-    if(d.url&&okUrl(d.url)){const a=el('a','ml','Ouvrir la maquette');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a)}
+    if(false&&d.url&&okUrl(d.url)){const a=el('a','ml','Ouvrir la maquette');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a)}
     if(store.canWrite){
       const i=el('input');i.type='url';i.placeholder='Lien de la maquette (https://...)';i.value=d.url||'';i.setAttribute('aria-label','Lien de la maquette pour '+s[1]);
       i.onchange=()=>{const v=i.value.trim();if(v&&!okUrl(v)){flash('Le lien doit commencer par https://');i.value=d.url||'';return}put('screens',s[0],{status:stt==='todo'&&v?'mock':stt,url:v})};
@@ -1559,7 +1559,7 @@ function renderReprise(){
   if(store.canWrite){const b=el('button','tag2 on','Enregistrer les notes');b.type='button';b.style.cssText='padding:6px 14px;margin-top:8px';b.onclick=()=>put('notes','reprise',{text:ta.value});nc.appendChild(b)}
   card('Notes de reprise',nc);
   const r1=$('#rpR');if(r1)r1.onclick=e=>{e.preventDefault();show('regles')};
-  const r2=$('#rpA');if(r2)r2.onclick=e=>{e.preventDefault();show('avance')};
+
 }
 
 /* ----- mode présentation ----- */
@@ -1622,7 +1622,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#pres').classList.contains('on')){/* sortie du plein écran : on garde la présentation */}});
 
 $('#theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
-renderPar();renderS();renderR();renderB();sliders();fiche();renderO();renderPlan();show('accueil');initStore();
+renderPar();renderS();renderR();renderB();sliders();fiche();renderO();renderPlan();show('carte');initStore();
 </script>
 </body>
 </html>
